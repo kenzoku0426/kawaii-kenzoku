@@ -1097,7 +1097,15 @@ function parseFanListText(text) {
       map.set(line, { name: line, level });
     }
   }
-  return [...map.values()];
+  // 表記ゆれ（全角/半角・余分な空白・英字大小）を整えて同じ名前をまとめる
+  const unique = new Map();
+  for (const item of map.values()) {
+    const key = item.name.normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+    if (!key) continue;
+    if (!unique.has(key)) unique.set(key, { ...item, name: item.name.replace(/\s+/g, " ").trim() });
+    else if (item.level && !unique.get(key).level) unique.get(key).level = item.level;
+  }
+  return [...unique.values()];
 }
 function previewFanPaste() {
   const text = document.getElementById("fan-list-paste").value;
@@ -1107,19 +1115,25 @@ function previewFanPaste() {
     preview.innerHTML = `<p class="note">名前らしい行を検出できませんでした。SHOWROOMのファン一覧ページで一覧部分をコピーして貼り付けてください。</p>`;
     return;
   }
-  const existing = new Set(data.members.filter(m => (m.month || selectedMemberMonth) === selectedMemberMonth).map(m => m.name.trim()));
-  const fresh = parsedFanCandidates.filter(item => !existing.has(item.name));
-  const duplicateNames = parsedFanCandidates.filter(item => existing.has(item.name)).map(item => item.name);
+  const normalizeName = name => String(name || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const existing = new Set(data.members.filter(m => (m.month || selectedMemberMonth) === selectedMemberMonth).map(m => normalizeName(m.name)));
+  const seenInPaste = new Set();
+  const duplicateInPaste = new Set();
+  parsedFanCandidates.forEach(item => { const key = normalizeName(item.name); if (seenInPaste.has(key)) duplicateInPaste.add(key); else seenInPaste.add(key); });
+  const fresh = parsedFanCandidates.filter(item => !existing.has(normalizeName(item.name)) && !duplicateInPaste.has(normalizeName(item.name)));
+  const duplicateNames = parsedFanCandidates.filter(item => existing.has(normalizeName(item.name))).map(item => item.name);
+  const pasteDuplicateNames = parsedFanCandidates.filter(item => duplicateInPaste.has(normalizeName(item.name))).map(item => item.name);
   preview.innerHTML = `
     <div class="panel" style="margin-top:12px">
       <h3>読み込み候補：${parsedFanCandidates.length}名（新規 ${fresh.length}名）</h3>
       <p class="note">抽出候補を確認してから登録してください。登録済みの同名データは重複防止のため選択不可です。</p>
       ${duplicateNames.length ? `<p style="color:#b04c79">⚠ 同じ月に登録済み：${escapeHTML(duplicateNames.join("、"))}</p>` : ""}
+      ${pasteDuplicateNames.length ? `<p style="color:#b04c79">⚠ 貼り付け内で重複検出：${escapeHTML([...new Set(pasteDuplicateNames)].join("、"))}（重複候補は登録できません）</p>` : ""}
       <div style="max-height:220px;overflow:auto;margin:12px 0">
         ${parsedFanCandidates.map((item, idx) => `
           <label style="display:block;padding:5px">
-            <input type="checkbox" class="fan-import-check" data-idx="${idx}" ${existing.has(item.name) ? "disabled" : "checked"}>
-            ${escapeHTML(item.name)} ${item.level ? `<span class="note">(Lv.${escapeHTML(item.level)})</span>` : ""} ${existing.has(item.name) ? "(登録済み)" : ""}
+            <input type="checkbox" class="fan-import-check" data-idx="${idx}" ${existing.has(normalizeName(item.name)) || duplicateInPaste.has(normalizeName(item.name)) ? "disabled" : "checked"}>
+            ${escapeHTML(item.name)} ${item.level ? `<span class="note">(Lv.${escapeHTML(item.level)})</span>` : ""} ${existing.has(normalizeName(item.name)) ? "(登録済み)" : duplicateInPaste.has(normalizeName(item.name)) ? "(貼り付け内重複)" : ""}
           </label>
         `).join("")}
       </div>
@@ -1131,9 +1145,15 @@ function importCheckedFans() {
   const checks = [...document.querySelectorAll(".fan-import-check:checked:not(:disabled)")];
   if (!checks.length) { alert("登録する名前を選択してください。"); return; }
   const nowStr = nowDisplayString();
+  const normalizeName = name => String(name || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const registered = new Set(data.members.filter(m => (m.month || selectedMemberMonth) === selectedMemberMonth).map(m => normalizeName(m.name)));
+  let added = 0;
   checks.forEach(c => {
     const item = parsedFanCandidates[Number(c.dataset.idx)];
     if (!item) return;
+    const key = normalizeName(item.name);
+    if (!key || registered.has(key)) return;
+    registered.add(key);
     const history = item.level !== "" ? [{ level: item.level, month: selectedMemberMonth, recordedAt: nowStr, source: "ファン一覧取込" }] : [];
     data.members.push({
       id: createId(),
@@ -1143,11 +1163,12 @@ function importCheckedFans() {
       memo: "SHOWROOMファン一覧から貼り付け登録",
       levelHistory: history
     });
+    added++;
   });
   parsedFanCandidates = [];
   saveData();
   go("members");
-  alert(`${checks.length}名を眷属リストに登録しました。`);
+  alert(`${added}名を眷属リストに登録しました。重複は登録時にも除外しました。`);
 }
 function bindForms() {
   const mf = document.getElementById("member-form");
