@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かわうい眷属を束縛</title>
+<style>
+:root {
+  --pink: #d96fa9;
+  --pink-dark: #a9447c;
+  --pink-light: #fff0f7;
+  --pink-pale: #fff8fb;
+  --text: #493746;
+  --muted: #987f91;
+  --border: #f0d8e5;
+  --white: #ffffff;
+  --shadow: 0 8px 24px rgba(169, 68, 124, .08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--pink-pale);
+  color: var(--text);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+}
+.sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.brand {
+  padding: 4px 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.brand h1 {
+  margin: 0;
+  color: var(--pink-dark);
+  font-size: 21px;
+  line-height: 1.5;
+  letter-spacing: .03em;
+}
+.brand p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+.nav { display: grid; gap: 7px; }
+.nav button {
+  border: 0;
+  background: transparent;
+  color: #785d70;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 12px;
+  transition: .15s ease;
+}
+.nav button:hover { background: var(--pink-light); color: var(--pink-dark); }
+.nav button.active { background: #f9ddeb; color: var(--pink-dark); font-weight: 700; }
+.sidebar-foot { margin-top: auto; color: var(--muted); font-size: 11px; padding: 10px; }
+main { padding: 32px clamp(18px, 4vw, 54px); min-width: 0; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; margin-bottom: 28px;
+}
+.topbar h2 { margin: 0; font-size: 25px; color: var(--pink-dark); }
+.topbar p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+.status {
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--muted); background: white; font-size: 12px; white-space: nowrap;
+}
+.welcome {
+  background: linear-gradient(120deg, #f9ddeb, #fff 75%);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 26px 28px; margin-bottom: 22px; box-shadow: var(--shadow);
+}
+.welcome h3 { margin: 0 0 9px; font-size: 21px; color: var(--pink-dark); }
+.welcome p { margin: 0; line-height: 1.8; color: #785d70; font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.stat, .panel {
+  background: white; border: 1px solid var(--border); border-radius: 17px;
+  padding: 21px; box-shadow: var(--shadow);
+}
+.panel + .panel { margin-top: 18px; }
+.stat-label { color: var(--muted); font-size: 12px; }
+.stat-value { margin-top: 12px; font-size: 27px; font-weight: 700; color: var(--pink-dark); }
+.stat-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.panel-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.panel h3 { margin: 0; color: var(--pink-dark); font-size: 17px; }
+.quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.action {
+  border: 1px solid var(--border); background: var(--pink-light); color: var(--pink-dark);
+  padding: 9px 13px; border-radius: 10px; font-weight: 600; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.action:hover { background: #f9ddeb; }
+.link-btn {
+  border: 0; background: transparent; color: var(--pink-dark); font-weight: 700;
+  padding: 0; text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn:hover { color: var(--pink); }
+.page-content { display: grid; gap: 18px; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+input, textarea, select {
+  border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+  background: #fff; color: var(--text); min-width: 0;
+}
+input:focus, textarea:focus, select:focus { outline: 2px solid #f4c7df; border-color: var(--pink); }
+.form-row input[type="text"], .form-row input[type="search"], .form-row input:not([type]) { flex: 1; min-width: 150px; }
+.primary {
+  border: 0; border-radius: 10px; background: var(--pink); color: white;
+  padding: 11px 17px; font-weight: 700;
+}
+.primary:hover { background: var(--pink-dark); }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+th, td { text-align: left; padding: 12px 9px; border-bottom: 1px solid #f5e5ed; vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; }
+.row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.empty { padding: 24px 10px; color: var(--muted); text-align: center; font-size: 13px; }
+.note { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.bar-list { display: grid; gap: 10px; }
+.bar-item { display: grid; grid-template-columns: 78px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 13px; }
+.bar-track { height: 14px; background: var(--pink-light); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--pink-dark)); border-radius: 999px; }
+.bar-val { text-align: right; color: var(--pink-dark); font-weight: 700; font-size: 12px; }
+.rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 24px; padding: 0 7px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; background: var(--pink-light); color: var(--pink-dark);
+}
+.rank-badge.top1 { background: #f9ddeb; border: 1px solid var(--pink); }
+.rank-badge.top2 { background: #fff0f7; border: 1px solid #e7a9cb; }
+.rank-badge.top3 { background: #fff8fb; border: 1px solid #f0d8e5; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(73, 55, 70, 0.35);
+  display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  width: min(560px, 100%); max-height: 88vh; overflow-y: auto;
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+}
+.modal h3 { margin: 0 0 14px; color: var(--pink-dark); }
+.modal-grid { display: grid; gap: 12px; }
+.modal-grid label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+.detail-section { margin-top: 16px; }
+.detail-section h4 { margin: 0 0 8px; font-size: 14px; color: var(--pink-dark); }
+.history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.history-list li {
+  background: var(--pink-pale); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 10px;
+}
+@media (max-width: 850px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { padding: 16px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .brand { padding-bottom: 12px; }
+  .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar-foot { display: none; }
+  main { padding: 22px 16px; }
+  .stats { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>かわうい眷属を束縛</h1>
+      <p>SHOWROOM 眷属管理システム</p>
+    </div>
+    <nav class="nav" id="navigation">
+      <button class="active" data-page="dashboard">♡ ダッシュボード</button>
+      <button data-page="members">♧ リスト</button>
+      <button data-page="monthly">▦ 月別</button>
+      <button data-page="gifts">✧ ギフト</button>
+      <button data-page="events">☆ イベント</button>
+      <button data-page="analysis">⌁ 分析</button>
+      <button data-page="master">⚙ マスター</button>
+      <button data-page="data">▤ データ</button>
+      <button data-page="contact">✉ 連絡</button>
+      <button data-page="security">♢ セキュリティ</button>
+    </nav>
+    <div class="sidebar-foot">ローカル管理・データはこのブラウザ内に保存</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div>
+        <h2 id="page-title">ダッシュボード</h2>
+        <p id="page-subtitle">眷属の情報と活動記録を管理します。</p>
+      </div>
+      <span class="status">● ローカル保存</span>
+    </header>
+    <section id="page-root"></section>
+  </main>
+</div>
+
+<!-- リスナー詳細モーダル（ファンレベル履歴・ギフト履歴・手動追加） -->
+<div class="modal-backdrop" id="listener-detail-modal" aria-hidden="true">
+  <div class="modal">
+    <div class="panel-head" style="margin-bottom:8px">
+      <h3 id="detail-listener-name">リスナー詳細</h3>
+      <button class="action" type="button" onclick="closeListenerDetailModal()">閉じる</button>
+    </div>
+    <div id="detail-listener-summary" class="note"></div>
+    <div class="detail-section">
+      <h4>ファンレベル履歴</h4>
+      <form id="add-level-history-form" class="form-row" style="margin-bottom:10px">
+        <input type="hidden" name="listenerName">
+        <input name="level" type="number" min="0" placeholder="Lv" style="width:90px" required>
+        <select name="month" id="detail-level-month"></select>
+        <input name="memo" placeholder="備考（例：イベント前）" style="flex:1;min-width:120px">
+        <button class="action" type="submit">履歴追加</button>
+      </form>
+      <div id="detail-level-history"></div>
+    </div>
+    <div class="detail-section">
+      <h4>ギフト履歴</h4>
+      <div id="detail-gift-history"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 眷属編集モーダル -->
+<div class="modal-backdrop" id="edit-modal" aria-hidden="true">
+  <div class="modal">
+    <h3>眷属情報を編集</h3>
+    <form id="edit-member-form" class="modal-grid">
+      <input type="hidden" name="id">
+      <label>リスナー名<input name="name" required></label>
+      <label>ファンレベル<input name="level" type="number" min="0"></label>
+      <label>登録月<select name="month" id="edit-member-month"></select></label>
+      <label>メモ<input name="memo"></label>
+      <div class="quick-actions" style="margin-top:6px">
+        <button class="primary" type="submit">保存する</button>
+        <button class="action" type="button" onclick="closeEditModal()">キャンセル</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ギフト編集モーダル -->
+<div class="modal-backdrop" id="edit-gift-modal" aria-hidden="true">
+  <div class="modal">
+    <h3>ギフト記録を編集</h3>
+    <form id="edit-gift-form" class="modal-grid">
+      <input type="hidden" name="id">
+      <label>リスナー名<input name="name" required></label>
+      <label>ギフト名<input name="gift" required></label>
+      <label>個数<input name="count" type="number" min="1" required></label>
+      <label>日時（時間込み）<input name="datetime" type="datetime-local" required></label>
+      <label>メモ<input name="memo"></label>
+      <div class="quick-actions" style="margin-top:6px">
+        <button class="primary" type="submit">保存する</button>
+        <button class="action" type="button" onclick="closeEditGiftModal()">キャンセル</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "kawauii_kenzoku_v1";
+const BACKUP_KEY = "kawauii_kenzoku_auto_backups_v1";
+const MAX_AUTO_BACKUPS = 10;
+const pageInfo = {
+  dashboard: ["ダッシュボード", "眷属の情報と活動記録を管理します。"],
+  members: ["眷属リスト", "ファン一覧の貼り付け読み込み・履歴確認・登録・編集ができます。"],
+  monthly: ["月別", "月ごとの眷属数とギフト記録を確認します。"],
+  gifts: ["ギフト記録", "時間込みの期間指定・ログ貼り付け・CSV出力に対応。"],
+  events: ["イベント", "イベント名や期間、メモを管理します。"],
+  analysis: ["分析", "登録データの推移とランキングを確認します。"],
+  master: ["マスター", "アプリの基本情報を管理します。"],
+  data: ["データ管理", "JSONバックアップ・復元とCSV出力を行います。"],
+  contact: ["連絡・メモ", "管理用のメモを保存します。"],
+  security: ["セキュリティ", "このページの保存方式について確認します。"]
+};
+let data = loadData();
+let currentPage = "dashboard";
+let selectedMemberMonth = new Date().toISOString().slice(0, 7);
+let memberSearchQuery = "";
+let memberSortBy = "default";
+
+let giftSearchQuery = "";
+let giftFilterMonth = "all";
+let giftRangeStart = "";
+let giftRangeEnd = "";
+let rankingFilterMonth = "all";
+let parsedGiftCandidates = [];
+let parsedFanCandidates = [];
+
+function createId() {
+  return (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : `id_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function nowLocalInputValue() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function nowDisplayString() {
+  return nowLocalInputValue().replace("T", " ");
+}
+
+function normalizeGiftDatetime(g) {
+  if (g.datetime && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(g.datetime)) {
+    return g.datetime.slice(0, 16);
+  }
+  if (g.date && /^\d{4}-\d{2}-\d{2}$/.test(g.date)) {
+    return `${g.date}T00:00`;
+  }
+  return nowLocalInputValue();
+}
+
+function formatDatetimeDisplay(dtStr) {
+  return normalizeGiftDatetime({ datetime: dtStr }).replace("T", " ");
+}
+
+function monthOptions(selected) {
+  const now = new Date();
+  let out = "";
+  for (let y = now.getFullYear() - 2; y <= now.getFullYear() + 1; y++) {
+    for (let m = 1; m <= 12; m++) {
+      const value = `${y}-${String(m).padStart(2, "0")}`;
+      out += `<option value="${value}" ${value === selected ? "selected" : ""}>${y}年${m}月</option>`;
+    }
+  }
+  return out;
+}
+
+function giftMonthFilterOptions(selected) {
+  const months = new Set(
+    data.gifts
+      .map(g => normalizeGiftDatetime(g).slice(0, 7))
+      .filter(m => /^\d{4}-\d{2}$/.test(m))
+  );
+  months.add(new Date().toISOString().slice(0, 7));
+  const sorted = [...months].sort().reverse();
+  return [
+    `<option value="all" ${selected === "all" ? "selected" : ""}>全期間</option>`,
+    ...sorted.map(m => `<option value="${m}" ${selected === m ? "selected" : ""}>${m.replace("-", "年")}月</option>`)
+  ].join("");
+}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.members) && Array.isArray(saved.gifts)) {
+      const defaultMonth = new Date().toISOString().slice(0, 7);
+      const nowStr = nowDisplayString();
+      return {
+        members: saved.members.map(m => {
+          const month = m.month || defaultMonth;
+          const levelHistory = Array.isArray(m.levelHistory) && m.levelHistory.length
+            ? m.levelHistory
+            : (m.level !== "" && m.level !== undefined
+                ? [{ level: String(m.level), month, recordedAt: nowStr, source: "初期登録" }]
+                : []);
+          return { ...m, id: m.id || createId(), month, levelHistory };
+        }),
+        gifts: saved.gifts.map(g => {
+          const dt = normalizeGiftDatetime(g);
+          return { ...g, id: g.id || createId(), datetime: dt, date: dt.slice(0, 10) };
+        }),
+        events: Array.isArray(saved.events) ? saved.events : [],
+        notes: Array.isArray(saved.notes) ? saved.notes : []
+      };
+    }
+  } catch (e) {}
+  return { members: [], gifts: [], events: [], notes: [] };
+}
+function saveData() {
+  // 保存前に現在のデータを世代バックアップへ退避（最大10件）
+  try {
+    const previous = localStorage.getItem(STORAGE_KEY);
+    if (previous) {
+      let backups = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]");
+      if (!Array.isArray(backups)) backups = [];
+      backups.unshift({ savedAt: new Date().toISOString(), data: JSON.parse(previous) });
+      backups = backups.slice(0, MAX_AUTO_BACKUPS);
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(backups));
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(STORAGE_KEY + "_last_saved", new Date().toISOString());
+  } catch (e) {
+    alert("保存または自動バックアップに失敗しました。端末の空き容量を確認し、すぐにJSONバックアップを保存してください。");
+    throw e;
+  }
+}
+function getAutoBackups() {
+  try { const b = JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]"); return Array.isArray(b) ? b : []; }
+  catch (e) { return []; }
+}
+function restoreAutoBackup(index) {
+  const backups = getAutoBackups();
+  const item = backups[index];
+  if (!item || !item.data || !Array.isArray(item.data.members) || !Array.isArray(item.data.gifts)) {
+    alert("選択した自動バックアップを読み込めません。"); return;
+  }
+  if (!confirm(`${new Date(item.savedAt).toLocaleString()} 時点のバックアップから復元しますか？\n復元前の現在データも自動バックアップに保存します。`)) return;
+  try {
+    const current = localStorage.getItem(STORAGE_KEY);
+    if (current) {
+      backups.unshift({ savedAt: new Date().toISOString(), data: JSON.parse(current) });
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(backups.slice(0, MAX_AUTO_BACKUPS)));
+    }
+    data = normalizeImportedData(item.data);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    render(); alert("自動バックアップから復元しました。");
+  } catch (e) { alert("復元に失敗しました。JSONバックアップを確認してください。"); }
+}
+function normalizeImportedData(obj) {
+  const defaultMonth = new Date().toISOString().slice(0, 7);
+  return {
+    members: obj.members.map(m => ({ ...m, id: m.id || createId(), month: m.month || defaultMonth, levelHistory: Array.isArray(m.levelHistory) ? m.levelHistory : [] })),
+    gifts: obj.gifts.map(g => { const dt = normalizeGiftDatetime(g); return { ...g, id: g.id || createId(), datetime: dt, date: dt.slice(0, 10) }; }),
+    events: Array.isArray(obj.events) ? obj.events : [],
+    notes: Array.isArray(obj.notes) ? obj.notes : []
+  };
+}
+function checkMemberDuplicate(name, month, excludeId = "") {
+  const normalized = String(name || "").trim().toLocaleLowerCase();
+  return data.members.filter(m => m.id !== excludeId && String(m.name || "").trim().toLocaleLowerCase() === normalized && (m.month || "") === month);
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+function go(page) {
+  currentPage = page;
+  document.querySelectorAll(".nav button").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+  document.getElementById("page-title").textContent = pageInfo[page][0];
+  document.getElementById("page-subtitle").textContent = pageInfo[page][1];
+  render();
+}
+document.getElementById("navigation").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-page]");
+  if (btn) go(btn.dataset.page);
+});
+function panel(title, content) {
+  return `<div class="panel"><h3>${title}</h3>${content}</div>`;
+}
+function panelWithHead(title, rightHtml, content) {
+  return `<div class="panel"><div class="panel-head"><h3>${title}</h3>${rightHtml}</div>${content}</div>`;
+}
+
+function openListenerDetailModal(name) {
+  const targetName = String(name || "").trim();
+  if (!targetName) return;
+  const membersForName = data.members.filter(m => String(m.name || "").trim() === targetName);
+  const giftsForName = [...data.gifts]
+    .filter(g => String(g.name || "").trim() === targetName)
+    .sort((a, b) => normalizeGiftDatetime(b).localeCompare(normalizeGiftDatetime(a)));
+
+  const levelEntries = [];
+  membersForName.forEach(m => {
+    (m.levelHistory || []).forEach(h => {
+      levelEntries.push({
+        level: h.level,
+        month: h.month || m.month || "",
+        recordedAt: h.recordedAt || "",
+        source: h.source || ""
+      });
+    });
+    if ((!m.levelHistory || !m.levelHistory.length) && m.level !== "" && m.level !== undefined) {
+      levelEntries.push({ level: String(m.level), month: m.month || "", recordedAt: "", source: "登録値" });
+    }
+  });
+  levelEntries.sort((a, b) => String(b.recordedAt || b.month).localeCompare(String(a.recordedAt || a.month)));
+
+  const totalGiftCount = giftsForName.reduce((s, g) => s + Number(g.count || 1), 0);
+  document.getElementById("detail-listener-name").textContent = `${targetName} の詳細履歴`;
+  document.getElementById("detail-listener-summary").textContent =
+    `ギフト記録：${giftsForName.length}件 / 累計 ${totalGiftCount}個 ・ レベル履歴：${levelEntries.length}件`;
+
+  const addForm = document.getElementById("add-level-history-form");
+  addForm.elements.listenerName.value = targetName;
+  document.getElementById("detail-level-month").innerHTML = monthOptions(selectedMemberMonth);
+
+  document.getElementById("detail-level-history").innerHTML = levelEntries.length
+    ? `<ul class="history-list">${levelEntries.map(h => `
+        <li>
+          <span><strong>Lv.${escapeHTML(h.level || "—")}</strong>（${escapeHTML(h.month || "月不明")}）</span>
+          <span class="note">${escapeHTML(h.recordedAt || "")} ${h.source ? `・${escapeHTML(h.source)}` : ""}</span>
+        </li>
+      `).join("")}</ul>`
+    : `<div class="empty">ファンレベル履歴はまだありません。</div>`;
+
+  document.getElementById("detail-gift-history").innerHTML = giftsForName.length
+    ? `<div class="table-wrap"><table><thead><tr><th>日時</th><th>ギフト</th><th>個数</th><th>メモ</th></tr></thead><tbody>${giftsForName.map(g => `
+        <tr>
+          <td>${escapeHTML(formatDatetimeDisplay(g.datetime || g.date))}</td>
+          <td>${escapeHTML(g.gift)}</td>
+          <td>${Number(g.count || 1)}個</td>
+          <td>${escapeHTML(g.memo || "")}</td>
+        </tr>
+      `).join("")}</tbody></table></div>`
+    : `<div class="empty">ギフト履歴はまだありません。</div>`;
+
+  const modal = document.getElementById("listener-detail-modal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeListenerDetailModal() {
+  const modal = document.getElementById("listener-detail-modal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("add-level-history-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const name = String(f.get("listenerName") || "").trim();
+  const level = String(f.get("level") || "").trim();
+  const month = f.get("month") || selectedMemberMonth;
+  const memo = String(f.get("memo") || "").trim();
+  if (!name || level === "") return;
+
+  const entry = { level, month, recordedAt: nowDisplayString(), source: memo || "手動追加" };
+  let target = data.members.find(m => m.name === name && m.month === month) || data.members.find(m => m.name === name);
+  if (!target) {
+    target = { id: createId(), name, level, month, memo: "履歴から作成", levelHistory: [entry] };
+    data.members.push(target);
+  } else {
+    target.levelHistory = Array.isArray(target.levelHistory) ? [...target.levelHistory, entry] : [entry];
+    target.level = level;
+  }
+  saveData();
+  e.target.reset();
+  render();
+  openListenerDetailModal(name);
+});
+
+function renderDashboard() {
+  return `
+    <div class="welcome">
+      <h3>おかえりなさい ♡</h3>
+      <p>大切な眷属たちの情報を、ここから管理できます。<br>リスナー名をクリックするとファンレベル履歴とギフト履歴を確認できます。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">登録眷属数</div><div class="stat-value">${data.members.length}</div><div class="stat-note">リストに登録されている人数</div></div>
+      <div class="stat"><div class="stat-label">ギフト記録数</div><div class="stat-value">${data.gifts.length}</div><div class="stat-note">保存済みの記録</div></div>
+      <div class="stat"><div class="stat-label">イベント数</div><div class="stat-value">${data.events.length}</div><div class="stat-note">登録済みイベント</div></div>
+    </div>
+    ${panel("クイックメニュー", `<div class="quick-actions"><button class="action" onclick="go('members')">眷属を登録する</button><button class="action" onclick="go('gifts')">ギフトを記録する</button><button class="action" onclick="go('analysis')">分析を見る</button><button class="action" onclick="go('data')">バックアップ / CSV</button></div>`)}
+    ${panel("最近のギフト記録", giftsTable(data.gifts.slice(-5).reverse()))}
+  `;
+}
+
+function getFilteredSortedMembers() {
+  const q = memberSearchQuery.trim().toLowerCase();
+  let list = data.members.filter(m => {
+    const matchesMonth = (m.month || new Date().toISOString().slice(0, 7)) === selectedMemberMonth;
+    if (!matchesMonth) return false;
+    if (!q) return true;
+    return String(m.name || "").toLowerCase().includes(q) || String(m.memo || "").toLowerCase().includes(q);
+  });
+
+  if (memberSortBy === "level-desc") {
+    list = [...list].sort((a, b) => (Number(b.level) || -1) - (Number(a.level) || -1));
+  } else if (memberSortBy === "level-asc") {
+    list = [...list].sort((a, b) => (Number(a.level) || 0) - (Number(b.level) || 0));
+  } else if (memberSortBy === "name-asc") {
+    list = [...list].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "ja"));
+  }
+  return list;
+}
+
+function membersPage() {
+  const filteredMembers = getFilteredSortedMembers();
+  return `
+    ${panel("表示する月・検索・並び替え", `
+      <div class="form-row">
+        <label>眷属データの月
+          <select id="member-month-select" onchange="changeMemberMonth(this.value)">
+            ${monthOptions(selectedMemberMonth)}
+          </select>
+        </label>
+        <input id="member-search" placeholder="名前・メモで検索" value="${escapeHTML(memberSearchQuery)}" oninput="changeMemberSearch(this.value)">
+        <select id="member-sort" onchange="changeMemberSort(this.value)">
+          <option value="default" ${memberSortBy === "default" ? "selected" : ""}>登録順</option>
+          <option value="level-desc" ${memberSortBy === "level-desc" ? "selected" : ""}>ファンレベル（高い順）</option>
+          <option value="level-asc" ${memberSortBy === "level-asc" ? "selected" : ""}>ファンレベル（低い順）</option>
+          <option value="name-asc" ${memberSortBy === "name-asc" ? "selected" : ""}>名前順（五十音・ABC）</option>
+        </select>
+      </div>
+    `)}
+
+    ${panel("SHOWROOMファン一覧から読み込む", `
+      <div class="form-row">
+        <input id="room-id-input" placeholder="SHOWROOMのルームID（数字）" inputmode="numeric">
+        <button class="primary" type="button" onclick="openFanList()">ファン一覧ページを開く</button>
+      </div>
+      <p class="note">
+        ルームIDで一覧ページを開き、ページ内容をコピーして貼り付けて解析します。
+        名前とファンレベル（Lv.15 / 15 など）に加え、SHOWROOMの画像URL（/level/37.png）の数字も抽出して選択中の月に登録します。
+      </p>
+      <textarea id="fan-list-paste" rows="7" style="width:100%;resize:vertical"
+        placeholder="SHOWROOMファン一覧ページからコピーした内容を貼り付け（例：ゆず Lv.15）"></textarea>
+      <div class="form-row" style="margin-top:12px">
+        <button class="primary" type="button" onclick="previewFanPaste()">貼り付け内容を解析</button>
+        <button class="action" type="button" onclick="parsedFanCandidates=[];document.getElementById('fan-list-paste').value='';document.getElementById('fan-import-preview').innerHTML=''">クリア</button>
+      </div>
+      <div id="fan-import-preview"></div>
+    `)}
+
+    ${panel("眷属を登録（登録月を選択）", `
+      <form class="form-row" id="member-form">
+        <input name="name" placeholder="リスナー名" required>
+        <input name="level" type="number" min="0" placeholder="ファンレベル">
+        <select name="month" required>${monthOptions(selectedMemberMonth)}</select>
+        <input name="memo" placeholder="メモ">
+        <button class="primary">登録する</button>
+      </form>
+      <p class="note">登録・編集したファンレベルは履歴として自動保存されます。</p>
+    `)}
+
+    ${panel(`${escapeHTML(selectedMemberMonth)} の眷属リスト（${filteredMembers.length}名）`,
+      filteredMembers.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>名前（クリックで履歴）</th><th>ファンレベル</th><th>登録月</th><th>メモ</th><th></th></tr></thead>
+            <tbody>
+              ${filteredMembers.map(m => `
+                <tr>
+                  <td><button class="link-btn" type="button" onclick="openListenerDetailModal('${escapeHTML(m.name)}')">${escapeHTML(m.name)}</button></td>
+                  <td>${escapeHTML(m.level || "—")}</td>
+                  <td>${escapeHTML(m.month || selectedMemberMonth)}</td>
+                  <td>${escapeHTML(m.memo || "")}</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="action" onclick="openEditModal('${escapeHTML(m.id)}')">編集</button>
+                      <button class="action" onclick="deleteMember('${escapeHTML(m.id)}')">削除</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div class="empty">条件に一致する眷属データはありません。</div>`
+    )}
+  `;
+}
+
+function changeMemberMonth(month) { selectedMemberMonth = month; render(); }
+function changeMemberSearch(q) {
+  memberSearchQuery = q;
+  render();
+  const input = document.getElementById("member-search");
+  if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+}
+function changeMemberSort(sort) { memberSortBy = sort; render(); }
+
+function openEditModal(id) {
+  const target = data.members.find(m => m.id === id);
+  if (!target) return;
+  const form = document.getElementById("edit-member-form");
+  form.elements.id.value = target.id;
+  form.elements.name.value = target.name || "";
+  form.elements.level.value = target.level ?? "";
+  document.getElementById("edit-member-month").innerHTML = monthOptions(target.month || selectedMemberMonth);
+  form.elements.memo.value = target.memo || "";
+  const modal = document.getElementById("edit-modal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeEditModal() {
+  const modal = document.getElementById("edit-modal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function getFilteredGifts() {
+  const q = giftSearchQuery.trim().toLowerCase();
+  return [...data.gifts].reverse().filter(g => {
+    const dt = normalizeGiftDatetime(g);
+    const month = dt.slice(0, 7);
+    if (giftFilterMonth !== "all" && month !== giftFilterMonth) return false;
+    if (giftRangeStart && dt < giftRangeStart) return false;
+    if (giftRangeEnd && dt > giftRangeEnd) return false;
+    if (!q) return true;
+    return (
+      String(g.name || "").toLowerCase().includes(q) ||
+      String(g.gift || "").toLowerCase().includes(q) ||
+      String(g.memo || "").toLowerCase().includes(q)
+    );
+  });
+}
+
+function parseGiftLogText(text, defaultDatetime) {
+  const lines = String(text || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const results = [];
+  for (const rawLine of lines) {
+    if (/^(ギフトログ|gift log|日付|date|リスナー|ユーザー)/i.test(rawLine)) continue;
+    const line = rawLine.replace(/^\s*[•・◆◇★☆※\-]+\s*/, "").trim();
+    if (!line) continue;
+
+    if (line.includes("\t") || (line.includes(",") && line.split(",").length >= 3)) {
+      const parts = (line.includes("\t") ? line.split("\t") : line.split(",")).map(s => s.trim());
+      if (parts.length >= 3) {
+        const name = parts[0];
+        const gift = parts[1];
+        const count = Math.max(1, Number(String(parts[2]).replace(/[^\d]/g, "")) || 1);
+        const dt = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(parts[3] || "")
+          ? normalizeGiftDatetime({ datetime: parts[3] })
+          : defaultDatetime;
+        if (name && gift) { results.push({ name, gift, count, datetime: dt }); continue; }
+      }
+    }
+
+    let m = line.match(/^(.+?)\s*[：:／/｜|]\s*(.+?)\s*(?:[×xX*]\s*(\d+)|[(（](\d+)\s*個?[)）])?$/);
+    if (m) {
+      const name = m[1].trim();
+      const gift = m[2].trim();
+      const count = Math.max(1, Number(m[3] || m[4] || 1));
+      if (name && gift) { results.push({ name, gift, count, datetime: defaultDatetime }); continue; }
+    }
+
+    m = line.match(/^(\S+)\s+(.+?)\s+(?:[×xX*]\s*(\d+)|(\d+)\s*個)$/);
+    if (m) {
+      const name = m[1].trim();
+      const gift = m[2].trim();
+      const count = Math.max(1, Number(m[3] || m[4] || 1));
+      if (name && gift) { results.push({ name, gift, count, datetime: defaultDatetime }); continue; }
+    }
+
+    m = line.match(/^(.+?)\s*(?:が|さんから)\s*(.+?)\s*(?:を\s*)?(\d+)\s*個/);
+    if (m) {
+      const name = m[1].trim();
+      const gift = m[2].trim();
+      const count = Math.max(1, Number(m[3] || 1));
+      if (name && gift) { results.push({ name, gift, count, datetime: defaultDatetime }); continue; }
+    }
+  }
+  return results;
+}
+
+function previewGiftLogPaste() {
+  const text = document.getElementById("gift-log-paste").value;
+  const defaultDatetime = document.getElementById("gift-log-datetime").value || nowLocalInputValue();
+  parsedGiftCandidates = parseGiftLogText(text, defaultDatetime);
+  const preview = document.getElementById("gift-import-preview");
+  if (!parsedGiftCandidates.length) {
+    preview.innerHTML = `<p class="note">ギフトログを検出できませんでした。「リスナー名 ×ギフト名 ×3」や「リスナー名：ギフト名（2個）」、タブ区切り形式で貼り付けてください。</p>`;
+    return;
+  }
+  const totalCount = parsedGiftCandidates.reduce((s, r) => s + r.count, 0);
+  preview.innerHTML = `
+    <div class="panel" style="margin-top:12px">
+      <h3>解析候補：${parsedGiftCandidates.length}件（合計 ${totalCount}個）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>登録</th><th>日時</th><th>リスナー名</th><th>ギフト名</th><th>個数</th></tr></thead>
+          <tbody>
+            ${parsedGiftCandidates.map((item, idx) => `
+              <tr>
+                <td><input type="checkbox" class="gift-import-check" data-idx="${idx}" checked></td>
+                <td>${escapeHTML(formatDatetimeDisplay(item.datetime))}</td>
+                <td>${escapeHTML(item.name)}</td>
+                <td>${escapeHTML(item.gift)}</td>
+                <td>${item.count}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="form-row" style="margin-top:12px;margin-bottom:0">
+        <button class="primary" type="button" onclick="importCheckedGifts()">チェックしたギフトを一括登録</button>
+      </div>
+    </div>
+  `;
+}
+
+function importCheckedGifts() {
+  const checks = [...document.querySelectorAll(".gift-import-check:checked")];
+  if (!checks.length) { alert("登録するギフトを選択してください。"); return; }
+  let added = 0;
+  checks.forEach(ch => {
+    const item = parsedGiftCandidates[Number(ch.dataset.idx)];
+    if (!item) return;
+    const dt = normalizeGiftDatetime(item);
+    data.gifts.push({
+      id: createId(),
+      name: item.name,
+      gift: item.gift,
+      count: Math.max(1, Number(item.count || 1)),
+      datetime: dt,
+      date: dt.slice(0, 10),
+      memo: "ギフトログ貼り付けから一括登録"
+    });
+    added += 1;
+  });
+  parsedGiftCandidates = [];
+  saveData();
+  render();
+  alert(`${added}件のギフト記録を一括登録しました。`);
+}
+
+function giftsPage() {
+  const filtered = getFilteredGifts();
+  const totalCount = filtered.reduce((sum, g) => sum + Number(g.count || 1), 0);
+  const nowDt = nowLocalInputValue();
+  return `
+    ${panel("ギフトを記録", `<form class="form-row" id="gift-form"><input name="name" placeholder="リスナー名" required><input name="gift" placeholder="ギフト名" required><input name="count" type="number" min="1" value="1" placeholder="個数"><input name="datetime" type="datetime-local" value="${nowDt}" required><input name="memo" placeholder="メモ"><button class="primary">記録する</button></form>`)}
+    ${panel("ギフトログ貼り付けで一括登録（半自動）", `
+      <div class="form-row">
+        <label>基準日時 <input id="gift-log-datetime" type="datetime-local" value="${nowDt}"></label>
+        <span class="note">対応例：「リスナー名 ×ギフト名 ×3」「リスナー名：ギフト名（2個）」「タブ区切り」</span>
+      </div>
+      <textarea id="gift-log-paste" rows="6" style="width:100%;resize:vertical" placeholder="例：&#10;ゆず × バラ ×3&#10;ましろ：ハート（5個）&#10;あおい	星	10"></textarea>
+      <div class="form-row" style="margin-top:12px">
+        <button class="primary" type="button" onclick="previewGiftLogPaste()">ログを解析してプレビュー</button>
+        <button class="action" type="button" onclick="parsedGiftCandidates=[];document.getElementById('gift-log-paste').value='';document.getElementById('gift-import-preview').innerHTML=''">クリア</button>
+      </div>
+      <div id="gift-import-preview"></div>
+    `)}
+    ${panel("ギフト履歴の絞り込み（期間・時間込み対応）", `
+      <div class="form-row">
+        <select id="gift-month-filter" onchange="changeGiftFilterMonth(this.value)">
+          ${giftMonthFilterOptions(giftFilterMonth)}
+        </select>
+        <label>開始 <input id="gift-range-start" type="datetime-local" value="${escapeHTML(giftRangeStart)}" onchange="changeGiftRangeStart(this.value)"></label>
+        <label>終了 <input id="gift-range-end" type="datetime-local" value="${escapeHTML(giftRangeEnd)}" onchange="changeGiftRangeEnd(this.value)"></label>
+      </div>
+      <div class="form-row" style="margin-bottom:8px">
+        <input id="gift-search" placeholder="リスナー名・ギフト名・メモで検索" value="${escapeHTML(giftSearchQuery)}" oninput="changeGiftSearch(this.value)">
+        <button class="action" type="button" onclick="exportFilteredGiftsCSV()">絞り込み結果をCSV出力</button>
+        <button class="action" type="button" onclick="resetGiftFilters()">リセット</button>
+      </div>
+      <p class="note">表示中：${filtered.length}件 / 合計 ${totalCount}個</p>
+    `)}
+    ${panel("ギフト履歴", giftsTable(filtered, true))}
+  `;
+}
+
+function changeGiftFilterMonth(month) { giftFilterMonth = month; render(); }
+function changeGiftRangeStart(v) { giftRangeStart = v; render(); }
+function changeGiftRangeEnd(v) { giftRangeEnd = v; render(); }
+function changeGiftSearch(q) {
+  giftSearchQuery = q;
+  render();
+  const input = document.getElementById("gift-search");
+  if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+}
+function resetGiftFilters() {
+  giftSearchQuery = "";
+  giftFilterMonth = "all";
+  giftRangeStart = "";
+  giftRangeEnd = "";
+  render();
+}
+
+function openEditGiftModal(id) {
+  const target = data.gifts.find(g => g.id === id);
+  if (!target) return;
+  const form = document.getElementById("edit-gift-form");
+  form.elements.id.value = target.id;
+  form.elements.name.value = target.name || "";
+  form.elements.gift.value = target.gift || "";
+  form.elements.count.value = target.count || 1;
+  form.elements.datetime.value = normalizeGiftDatetime(target);
+  form.elements.memo.value = target.memo || "";
+  const modal = document.getElementById("edit-gift-modal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeEditGiftModal() {
+  const modal = document.getElementById("edit-gift-modal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function giftsTable(items, editable=false) {
+  if (!items.length) return `<div class="empty">条件に一致するギフト記録はありません。</div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>日時</th><th>リスナー</th><th>ギフト</th><th>個数</th><th>メモ</th>${editable?'<th></th>':''}</tr></thead><tbody>${items.map(g=>`<tr><td>${escapeHTML(formatDatetimeDisplay(g.datetime || g.date))}</td><td><button class="link-btn" type="button" onclick="openListenerDetailModal('${escapeHTML(g.name)}')">${escapeHTML(g.name)}</button></td><td>${escapeHTML(g.gift)}</td><td>${escapeHTML(g.count)}</td><td>${escapeHTML(g.memo || "")}</td>${editable?`<td><div class="row-actions"><button class="action" onclick="openEditGiftModal('${escapeHTML(g.id)}')">編集</button><button class="action" onclick="deleteGift('${escapeHTML(g.id)}')">削除</button></div></td>`:''}</tr>`).join("")}</tbody></table></div>`;
+}
+function eventsPage() {
+  return `${panel("イベントを登録", `<form class="form-row" id="event-form"><input name="name" placeholder="イベント名" required><input name="start" type="date"><input name="end" type="date"><input name="memo" placeholder="メモ"><button class="primary">登録する</button></form>`)}
+  ${panel("イベント一覧", data.events.length ? `<div class="table-wrap"><table><thead><tr><th>イベント名</th><th>開始</th><th>終了</th><th>メモ</th><th></th></tr></thead><tbody>${data.events.map((ev,i)=>`<tr><td>${escapeHTML(ev.name)}</td><td>${escapeHTML(ev.start||"—")}</td><td>${escapeHTML(ev.end||"—")}</td><td>${escapeHTML(ev.memo||"")}</td><td><button class="action" onclick="deleteEvent(${i})">削除</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">イベントはまだ登録されていません。</div>`)}`;
+}
+
+function getMonthlyStats() {
+  const map = {};
+  data.members.forEach(m => {
+    const key = m.month || "日付なし";
+    if (!map[key]) map[key] = { members: 0, giftRecords: 0, giftCount: 0 };
+    map[key].members += 1;
+  });
+  data.gifts.forEach(g => {
+    const key = normalizeGiftDatetime(g).slice(0, 7);
+    if (!map[key]) map[key] = { members: 0, giftRecords: 0, giftCount: 0 };
+    map[key].giftRecords += 1;
+    map[key].giftCount += Number(g.count || 1);
+  });
+  return map;
+}
+
+function getListenerRanking(monthFilter = "all") {
+  const map = new Map();
+  data.gifts.forEach(g => {
+    const dt = normalizeGiftDatetime(g);
+    const month = dt.slice(0, 7);
+    if (monthFilter !== "all" && month !== monthFilter) return;
+    const name = String(g.name || "不明").trim() || "不明";
+    const count = Number(g.count || 1);
+    const cur = map.get(name) || { name, totalCount: 0, records: 0, lastDate: "" };
+    cur.totalCount += count;
+    cur.records += 1;
+    if (!cur.lastDate || dt > cur.lastDate) cur.lastDate = dt;
+    map.set(name, cur);
+  });
+  return [...map.values()].sort((a, b) =>
+    b.totalCount - a.totalCount ||
+    b.records - a.records ||
+    a.name.localeCompare(b.name, "ja")
+  );
+}
+
+function changeRankingMonth(month) { rankingFilterMonth = month; render(); }
+
+function monthlyTable() {
+  const stats = getMonthlyStats();
+  const months = Object.keys(stats).sort().reverse();
+  if (!months.length) return `<div class="empty">集計できる記録がありません。</div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>月</th><th>登録眷属数</th><th>ギフト記録数</th><th>ギフト個数合計</th></tr></thead><tbody>${months.map(m => `<tr><td>${escapeHTML(m)}</td><td>${stats[m].members}名</td><td>${stats[m].giftRecords}件</td><td>${stats[m].giftCount}個</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderFanLevelTrend() {
+  const allMonths = [...new Set(data.members.flatMap(m => (m.levelHistory || []).map(h => h.month || m.month).filter(Boolean)))].sort().slice(-12);
+  if (!allMonths.length) return `<div class="empty">ファンレベル履歴がありません。眷属登録・編集または一覧取込で月別履歴を記録してください。</div>`;
+  const names = [...new Set(data.members.map(m => m.name))].sort((a,b) => a.localeCompare(b, "ja"));
+  const rows = names.map(name => {
+    const records = data.members.filter(m => m.name === name).flatMap(m => (m.levelHistory || []).map(h => ({ month: h.month || m.month, level: Number(h.level) }))).filter(h => h.month && Number.isFinite(h.level));
+    const byMonth = {};
+    records.forEach(h => { if (!byMonth[h.month] || h.level > byMonth[h.month]) byMonth[h.month] = h.level; });
+    const vals = allMonths.map(m => byMonth[m] ?? "—");
+    const numeric = vals.filter(v => typeof v === "number");
+    const diff = numeric.length >= 2 ? numeric[numeric.length - 1] - numeric[numeric.length - 2] : null;
+    return `<tr><td>${escapeHTML(name)}</td>${vals.map(v => `<td>${v === "—" ? "—" : v}</td>`).join("")}<td>${diff === null ? "—" : (diff > 0 ? "+" : "") + diff}</td></tr>`;
+  }).join("");
+  return `<p class="note">月ごとに記録されたレベルを表示。各月の複数記録はその月の最大レベルを採用。右端は直近2か月の記録値の差です。</p><div class="table-wrap"><table><thead><tr><th>眷属名</th>${allMonths.map(m=>`<th>${escapeHTML(m)}</th>`).join("")}<th>直近差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderAnalysis() {
+  const stats = getMonthlyStats();
+  const months = Object.keys(stats).sort().slice(-6);
+  const maxGift = Math.max(1, ...months.map(m => stats[m].giftCount));
+  const totalGiftCount = data.gifts.reduce((acc, g) => acc + Number(g.count || 1), 0);
+
+  const ranking = getListenerRanking(rankingFilterMonth);
+  const maxListenerGift = Math.max(1, ...(ranking.length ? ranking.map(r => r.totalCount) : [1]));
+  const periodLabel = rankingFilterMonth === "all" ? "全期間" : `${rankingFilterMonth.replace("-", "年")}月`;
+  const filterControl = `
+    <select id="ranking-month-filter" onchange="changeRankingMonth(this.value)" aria-label="ランキング対象期間">
+      ${giftMonthFilterOptions(rankingFilterMonth)}
+    </select>
+  `;
+
+  return `
+    ${panel("データ概要", `
+      <div class="stats" style="margin-bottom:0">
+        <div class="stat"><div class="stat-label">眷属登録数</div><div class="stat-value">${data.members.length}</div></div>
+        <div class="stat"><div class="stat-label">ギフト累計個数</div><div class="stat-value">${totalGiftCount}</div></div>
+        <div class="stat"><div class="stat-label">イベント登録数</div><div class="stat-value">${data.events.length}</div></div>
+      </div>
+    `)}
+    ${panel("月ごとのファンレベル推移", renderFanLevelTrend())}
+    ${panel("月別ギフト個数推移（直近6か月）",
+      months.length ? `<div class="bar-list">${months.map(m => {
+        const val = stats[m].giftCount;
+        const pct = Math.round((val / maxGift) * 100);
+        return `<div class="bar-item"><span>${escapeHTML(m)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span class="bar-val">${val}個</span></div>`;
+      }).join("")}</div>` : `<div class="empty">グラフ表示できるデータがまだありません。</div>`
+    )}
+    ${panelWithHead(`リスナー別 ギフト個数ランキング（${escapeHTML(periodLabel)}・${ranking.length}名）`, filterControl,
+      ranking.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th>リスナー名（クリックで履歴）</th>
+                <th>累計個数</th>
+                <th style="width:32%">割合</th>
+                <th>記録件数</th>
+                <th>最終日時</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ranking.map((r, i) => {
+                const rank = i + 1;
+                const badgeClass = rank === 1 ? "top1" : rank === 2 ? "top2" : rank === 3 ? "top3" : "";
+                const pct = Math.round((r.totalCount / maxListenerGift) * 100);
+                return `
+                  <tr>
+                    <td><span class="rank-badge ${badgeClass}">${rank}位</span></td>
+                    <td><button class="link-btn" type="button" onclick="openListenerDetailModal('${escapeHTML(r.name)}')">${escapeHTML(r.name)}</button></td>
+                    <td><strong>${r.totalCount}個</strong></td>
+                    <td>
+                      <div class="bar-track" style="height:10px">
+                        <div class="bar-fill" style="width:${pct}%"></div>
+                      </div>
+                    </td>
+                    <td>${r.records}件</td>
+                    <td>${escapeHTML(formatDatetimeDisplay(r.lastDate))}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div class="empty">${escapeHTML(periodLabel)}のギフト記録がありません。</div>`
+    )}
+  `;
+}
+
+function render() {
+  const root = document.getElementById("page-root");
+  if (currentPage === "dashboard") root.innerHTML = renderDashboard();
+  else if (currentPage === "members") root.innerHTML = membersPage();
+  else if (currentPage === "gifts") root.innerHTML = giftsPage();
+  else if (currentPage === "events") root.innerHTML = eventsPage();
+  else if (currentPage === "monthly") root.innerHTML = panel("月別記録", `<p class="note">登録された眷属数とギフト記録を月ごとに集計します。</p>${monthlyTable()}`);
+  else if (currentPage === "analysis") root.innerHTML = renderAnalysis();
+  else if (currentPage === "master") root.innerHTML = panel("マスター情報", `<p>アプリ名：かわうい眷属を束縛</p><p>対象サービス：SHOWROOM</p><p class="note">ローカルブラウザ保存で動作する管理Webアプリです。</p>`);
+  else if (currentPage === "data") root.innerHTML = `
+    ${panel("JSONバックアップ・復元", `<div class="quick-actions"><button class="primary" onclick="exportData()">JSONバックアップを保存</button><label class="action">JSONを読み込む<input type="file" accept=".json,application/json" onchange="importData(event)" hidden></label></div><p class="note">バックアップはJSONファイルとして保存します。読み込み時は現在のデータを置き換えます。</p>`)}
+    ${panel("自動バックアップから復元", `${getAutoBackups().length ? `<p class="note">保存前のデータを最大${MAX_AUTO_BACKUPS}世代保持しています。復元すると現在データも退避します。</p><div class="table-wrap"><table><thead><tr><th>日時</th><th>操作</th></tr></thead><tbody>${getAutoBackups().map((b,i)=>`<tr><td>${escapeHTML(new Date(b.savedAt).toLocaleString())}</td><td><button class="action" onclick="restoreAutoBackup(${i})">この世代を復元</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="note">自動バックアップはまだありません。データを変更すると前の状態が保存されます。</p>`}`)}
+    ${panel("CSVエクスポート（Excel対応）", `<div class="quick-actions"><button class="action" onclick="exportCSV('members')">眷属リストをCSV出力</button><button class="action" onclick="exportCSV('gifts')">ギフト履歴をCSV出力</button></div><p class="note">UTF-8（BOM付き）で保存するため、Excelやスプレッドシートで文字化けせず開けます。</p>`)}
+  `;
+  else if (currentPage === "contact") root.innerHTML = `${panel("管理メモ", `<form id="note-form" class="page-content"><textarea name="text" rows="4" placeholder="アプリの改善案や管理用メモを入力"></textarea><button class="primary">メモを保存</button></form>`)}${panel("保存済みメモ", data.notes.length ? data.notes.map((n,i)=>`<p>${escapeHTML(n)} <button class="action" onclick="deleteNote(${i})">削除</button></p>`).join("") : `<div class="empty">メモはありません。</div>`)}`;
+  else if (currentPage === "security") root.innerHTML = panel("保存とセキュリティ", `<p>このページはブラウザの localStorage にデータを保存します。</p><p class="note">同じブラウザ・同じ端末で利用する前提です。保存前の状態を最大10世代自動バックアップし、データ管理ページから復元できます。ただしブラウザデータの削除や端末故障では自動バックアップも消える可能性があります。JSONバックアップを別フォルダ・外部媒体にも定期保存してください。</p>`);
+  bindForms();
+}
+
+function openFanList() {
+  const raw = document.getElementById("room-id-input").value.trim();
+  const id = raw.match(/\d+/)?.[0];
+  if (!id) { alert("ルームIDの数字を入力してください。"); return; }
+  window.open(`https://www.showroom-live.com/room/active_fan_users?room_id=${id}`, "_blank", "noopener");
+}
+function parseFanListText(text) {
+  const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const ignore = /^(fan|fans|ファン|ファン一覧|fan list|fan level|fan power|ファン数|ファンパワー|showroom|about showroom|this month|last month|今月|先月|ランキング|順位|レベル|level|power|ユーザー|user)$/i;
+  const map = new Map();
+  // SHOWROOMのファンレベル画像URLは /level/37.png のようにレベル値を含むため、URLから数値を抽出
+  const imageLevelPattern = /(?:active_fan\/default\/level\/|\/level\/)(\d{1,3})\.png(?:\?[^\s]*)?/i;
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const imageMatch = rawLine.match(imageLevelPattern);
+    if (imageMatch) {
+      const level = imageMatch[1];
+      // URLと同じ行に名前がある場合、またはコピー時に画像URLの前後に名前がある場合に紐付け
+      const candidates = [rawLine.replace(imageLevelPattern, ""), lines[i - 1] || "", lines[i + 1] || ""];
+      for (const candidate of candidates) {
+        const name = candidate.replace(/https?:\/\/\S+/gi, "").replace(/[•・◆◇★☆※\-\d]+/g, " ").trim();
+        if (name && name.length <= 60 && !ignore.test(name) && /^[ぁ-んァ-ヶ一-龠ーa-zA-Z0-9_\-・★☆♡♥♪\s]+$/.test(name) && !/[：:]/.test(name)) {
+          map.set(name, { name, level });
+          break;
+        }
+      }
+    }
+  }
+  for (let rawLine of lines) {
+    let line = rawLine.replace(/^\s*[•・◆◇★☆※\-\d]+\.?\s*/, "").trim();
+    if (!line || ignore.test(line) || /^\d+[,，]?\d*$/.test(line) || /^https?:\/\//i.test(line)) continue;
+    if (line.length > 60 || /[：:]/.test(line) || /SHOWROOM|ルーム|ギフト|ポイント|イベント|ログイン|登録|ページ|コピー|ファン一覧/i.test(line)) continue;
+
+    let level = "";
+    const lvMatch = line.match(/(?:Lv\.?|レベル|level)\s*[:：]?\s*(\d+)/i);
+    if (lvMatch) {
+      level = lvMatch[1];
+      line = line.replace(lvMatch[0], "").trim();
+    } else {
+      const tailNum = line.match(/\s+(\d{1,3})$/);
+      if (tailNum) {
+        level = tailNum[1];
+        line = line.slice(0, tailNum.index).trim();
+      }
+    }
+    if (!line || !/^[ぁ-んァ-ヶ一-龠ーa-zA-Z0-9_\-・★☆♡♥♪\s]+$/.test(line)) continue;
+    if (!map.has(line) || (level && !map.get(line).level)) {
+      map.set(line, { name: line, level });
+    }
+  }
+  // 表記ゆれ（全角/半角・余分な空白・英字大小）を整えて同じ名前をまとめる
+  const unique = new Map();
+  for (const item of map.values()) {
+    const key = item.name.normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+    if (!key) continue;
+    if (!unique.has(key)) unique.set(key, { ...item, name: item.name.replace(/\s+/g, " ").trim() });
+    else if (item.level && !unique.get(key).level) unique.get(key).level = item.level;
+  }
+  return [...unique.values()];
+}
+function previewFanPaste() {
+  const text = document.getElementById("fan-list-paste").value;
+  parsedFanCandidates = parseFanListText(text);
+  const preview = document.getElementById("fan-import-preview");
+  if (!parsedFanCandidates.length) {
+    preview.innerHTML = `<p class="note">名前らしい行を検出できませんでした。SHOWROOMのファン一覧ページで一覧部分をコピーして貼り付けてください。</p>`;
+    return;
+  }
+  const normalizeName = name => String(name || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const existing = new Set(data.members.filter(m => (m.month || selectedMemberMonth) === selectedMemberMonth).map(m => normalizeName(m.name)));
+  const seenInPaste = new Set();
+  const duplicateInPaste = new Set();
+  parsedFanCandidates.forEach(item => { const key = normalizeName(item.name); if (seenInPaste.has(key)) duplicateInPaste.add(key); else seenInPaste.add(key); });
+  const fresh = parsedFanCandidates.filter(item => !existing.has(normalizeName(item.name)) && !duplicateInPaste.has(normalizeName(item.name)));
+  const duplicateNames = parsedFanCandidates.filter(item => existing.has(normalizeName(item.name))).map(item => item.name);
+  const pasteDuplicateNames = parsedFanCandidates.filter(item => duplicateInPaste.has(normalizeName(item.name))).map(item => item.name);
+  preview.innerHTML = `
+    <div class="panel" style="margin-top:12px">
+      <h3>読み込み候補：${parsedFanCandidates.length}名（新規 ${fresh.length}名）</h3>
+      <p class="note">抽出候補を確認してから登録してください。登録済みの同名データは重複防止のため選択不可です。</p>
+      ${duplicateNames.length ? `<p style="color:#b04c79">⚠ 同じ月に登録済み：${escapeHTML(duplicateNames.join("、"))}</p>` : ""}
+      ${pasteDuplicateNames.length ? `<p style="color:#b04c79">⚠ 貼り付け内で重複検出：${escapeHTML([...new Set(pasteDuplicateNames)].join("、"))}（重複候補は登録できません）</p>` : ""}
+      <div style="max-height:220px;overflow:auto;margin:12px 0">
+        ${parsedFanCandidates.map((item, idx) => `
+          <label style="display:block;padding:5px">
+            <input type="checkbox" class="fan-import-check" data-idx="${idx}" ${existing.has(normalizeName(item.name)) || duplicateInPaste.has(normalizeName(item.name)) ? "disabled" : "checked"}>
+            ${escapeHTML(item.name)} ${item.level ? `<span class="note">(Lv.${escapeHTML(item.level)})</span>` : ""} ${existing.has(normalizeName(item.name)) ? "(登録済み)" : duplicateInPaste.has(normalizeName(item.name)) ? "(貼り付け内重複)" : ""}
+          </label>
+        `).join("")}
+      </div>
+      <button class="primary" type="button" onclick="importCheckedFans()">チェックした眷属を登録</button>
+    </div>
+  `;
+}
+function importCheckedFans() {
+  const checks = [...document.querySelectorAll(".fan-import-check:checked:not(:disabled)")];
+  if (!checks.length) { alert("登録する名前を選択してください。"); return; }
+  const nowStr = nowDisplayString();
+  const normalizeName = name => String(name || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const registered = new Set(data.members.filter(m => (m.month || selectedMemberMonth) === selectedMemberMonth).map(m => normalizeName(m.name)));
+  let added = 0;
+  checks.forEach(c => {
+    const item = parsedFanCandidates[Number(c.dataset.idx)];
+    if (!item) return;
+    const key = normalizeName(item.name);
+    if (!key || registered.has(key)) return;
+    registered.add(key);
+    const history = item.level !== "" ? [{ level: item.level, month: selectedMemberMonth, recordedAt: nowStr, source: "ファン一覧取込" }] : [];
+    data.members.push({
+      id: createId(),
+      name: item.name,
+      level: item.level,
+      month: selectedMemberMonth,
+      memo: "SHOWROOMファン一覧から貼り付け登録",
+      levelHistory: history
+    });
+    added++;
+  });
+  parsedFanCandidates = [];
+  saveData();
+  go("members");
+  alert(`${added}名を眷属リストに登録しました。重複は登録時にも除外しました。`);
+}
+function bindForms() {
+  const mf = document.getElementById("member-form");
+  if (mf) mf.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(mf);
+    const name = f.get("name").trim();
+    const level = f.get("level");
+    const month = f.get("month") || selectedMemberMonth;
+    const duplicates = checkMemberDuplicate(name, month);
+    if (duplicates.length && !confirm(`${month}に「${name}」が既に登録されています。重複登録しますか？`)) return;
+    if (level !== "" && (!Number.isFinite(Number(level)) || Number(level) < 0 || Number(level) > 999)) { alert("ファンレベルは0〜999の範囲で入力してください。"); return; }
+    const levelHistory = level !== "" ? [{ level: String(level), month, recordedAt: nowDisplayString(), source: "新規登録" }] : [];
+    data.members.push({ id: createId(), name, level, month, memo: f.get("memo").trim(), levelHistory });
+    selectedMemberMonth = month;
+    saveData(); render();
+  });
+  const gf = document.getElementById("gift-form");
+  if (gf) gf.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(gf);
+    const dt = normalizeGiftDatetime({ datetime: f.get("datetime") });
+    data.gifts.push({ id: createId(), name: f.get("name").trim(), gift: f.get("gift").trim(), count: Number(f.get("count") || 1), datetime: dt, date: dt.slice(0, 10), memo: f.get("memo").trim() });
+    saveData(); render();
+  });
+  const ef = document.getElementById("event-form");
+  if (ef) ef.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(ef);
+    data.events.push({ name: f.get("name").trim(), start: f.get("start"), end: f.get("end"), memo: f.get("memo").trim() });
+    saveData(); render();
+  });
+  const nf = document.getElementById("note-form");
+  if (nf) nf.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(nf);
+    if (f.get("text").trim()) { data.notes.push(f.get("text").trim()); saveData(); render(); }
+  });
+}
+
+document.getElementById("edit-member-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const idx = data.members.findIndex(m => m.id === f.get("id"));
+  if (idx === -1) return;
+  const prev = data.members[idx];
+  const nextLevel = f.get("level");
+  const nextMonth = f.get("month") || selectedMemberMonth;
+  const history = Array.isArray(prev.levelHistory) ? [...prev.levelHistory] : [];
+  if (nextLevel !== "" && (String(prev.level ?? "") !== String(nextLevel) || String(prev.month ?? "") !== String(nextMonth))) {
+    history.push({ level: String(nextLevel), month: nextMonth, recordedAt: nowDisplayString(), source: "編集更新" });
+  }
+  data.members[idx] = { ...prev, name: f.get("name").trim(), level: nextLevel, month: nextMonth, memo: f.get("memo").trim(), levelHistory: history };
+  selectedMemberMonth = nextMonth;
+  saveData(); closeEditModal(); render();
+});
+document.getElementById("edit-modal").addEventListener("click", e => { if (e.target.id === "edit-modal") closeEditModal(); });
+document.getElementById("listener-detail-modal").addEventListener("click", e => { if (e.target.id === "listener-detail-modal") closeListenerDetailModal(); });
+
+document.getElementById("edit-gift-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const idx = data.gifts.findIndex(g => g.id === f.get("id"));
+  if (idx === -1) return;
+  const dt = normalizeGiftDatetime({ datetime: f.get("datetime") });
+  data.gifts[idx] = {
+    ...data.gifts[idx],
+    name: f.get("name").trim(),
+    gift: f.get("gift").trim(),
+    count: Math.max(1, Number(f.get("count") || 1)),
+    datetime: dt,
+    date: dt.slice(0, 10),
+    memo: f.get("memo").trim()
+  };
+  saveData(); closeEditGiftModal(); render();
+});
+document.getElementById("edit-gift-modal").addEventListener("click", e => { if (e.target.id === "edit-gift-modal") closeEditGiftModal(); });
+
+function deleteMember(id) { if (confirm("この眷属情報を削除しますか？")) { data.members = data.members.filter(m => m.id !== id); saveData(); render(); } }
+function deleteGift(id) { if (confirm("このギフト記録を削除しますか？")) { data.gifts = data.gifts.filter(g => g.id !== id); saveData(); render(); } }
+function deleteEvent(i) { if (confirm("このイベントを削除しますか？")) { data.events.splice(i, 1); saveData(); render(); } }
+function deleteNote(i) { data.notes.splice(i, 1); saveData(); render(); }
+
+function csvEscape(val) {
+  const s = String(val ?? "");
+  return `"${s.replace(/"/g, '""')}"`;
+}
+function downloadCSV(rows, filename) {
+  const csv = "\uFEFF" + rows.map(r => r.map(csvEscape).join(",")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob); const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+}
+function exportCSV(type) {
+  if (type === "members") {
+    const rows = [["名前", "ファンレベル", "登録月", "メモ"], ...data.members.map(m => [m.name, m.level, m.month, m.memo])];
+    downloadCSV(rows, "眷属リスト.csv");
+  } else {
+    const rows = [["日時", "リスナー名", "ギフト名", "個数", "メモ"], ...data.gifts.map(g => [formatDatetimeDisplay(g.datetime || g.date), g.name, g.gift, g.count, g.memo])];
+    downloadCSV(rows, "ギフト履歴.csv");
+  }
+}
+function exportFilteredGiftsCSV() {
+  const filtered = getFilteredGifts();
+  if (!filtered.length) { alert("出力できるギフト履歴がありません。"); return; }
+  const rows = [
+    ["日時", "リスナー名", "ギフト名", "個数", "メモ"],
+    ...filtered.map(g => [formatDatetimeDisplay(g.datetime || g.date), g.name, g.gift, g.count, g.memo])
+  ];
+  const sanitize = s => String(s || "").replace(/[:\s]/g, "_");
+  const rangePart = (giftRangeStart || giftRangeEnd)
+    ? `${sanitize(giftRangeStart || "開始なし")}_to_${sanitize(giftRangeEnd || "終了なし")}`
+    : (giftFilterMonth !== "all" ? giftFilterMonth : "全期間");
+  downloadCSV(rows, `ギフト履歴_${rangePart}.csv`);
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob); const a = document.createElement("a");
+  a.href = url; a.download = "かわうい眷属を束縛_バックアップ.json"; a.click(); URL.revokeObjectURL(url);
+}
+function importData(event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      if (!obj || !Array.isArray(obj.members) || !Array.isArray(obj.gifts)) throw new Error();
+      if (confirm("現在のデータをバックアップ内容で置き換えますか？")) {
+        const defaultMonth = new Date().toISOString().slice(0, 7);
+        // 復元前の現在データを別途自動バックアップへ保存
+        const current = localStorage.getItem(STORAGE_KEY);
+        if (current) {
+          let backups = getAutoBackups();
+          backups.unshift({ savedAt: new Date().toISOString(), data: JSON.parse(current) });
+          localStorage.setItem(BACKUP_KEY, JSON.stringify(backups.slice(0, MAX_AUTO_BACKUPS)));
+        }
+        data = normalizeImportedData(obj);
+        saveData(); render(); alert("復元しました。");
+      }
+    } catch (e) { alert("バックアップファイルを読み込めませんでした。"); }
+  };
+  reader.readAsText(file);
+}
+render();
+</script>
+</body>
+</html>
